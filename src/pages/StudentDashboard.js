@@ -1,58 +1,69 @@
 import { useState } from "react";
+import Sidebar from "../components/Sidebar";
 
 function StudentDashboard() {
   const [question, setQuestion] = useState("");
-  const [submittedQuestions, setSubmittedQuestions] = useState([]);
+  const [questions, setQuestions] = useState([]);
 
-  const handleSubmit = () => {
-    if (question.trim() === "") return;
+  const submitQuestion = () => {
+    if (!question.trim()) return;
 
-    setSubmittedQuestions([
-      ...submittedQuestions,
-      question
-    ]);
-
+    setQuestions([...questions, question]);
     setQuestion("");
   };
 
   return (
-    <div style={{ padding: "30px" }}>
-      <h1>Student Dashboard</h1>
+    <div
+      style={{
+        display: "flex"
+      }}
+    >
+      <Sidebar />
 
-      <h2>Ask a Question</h2>
-
-      <textarea
-        rows="4"
-        cols="50"
-        placeholder="Enter your question..."
-        value={question}
-        onChange={(e) =>
-          setQuestion(e.target.value)
-        }
-      />
-
-      <br />
-      <br />
-
-      <button
-        onClick={handleSubmit}
+      <div
         style={{
-          padding: "10px 20px",
-          cursor: "pointer"
+          flex: 1,
+          padding: "30px"
         }}
       >
-        Submit Question
-      </button>
+        <h1>Student Dashboard</h1>
 
-      <h2 style={{ marginTop: "30px" }}>
-        Submitted Questions
-      </h2>
+        <div
+          style={{
+            border: "1px solid #ddd",
+            padding: "20px",
+            borderRadius: "10px"
+          }}
+        >
+          <h2>Ask a Question</h2>
 
-      <ul>
-        {submittedQuestions.map((q, index) => (
-          <li key={index}>{q}</li>
-        ))}
-      </ul>
+          <textarea
+            rows="4"
+            cols="60"
+            value={question}
+            onChange={(e) =>
+              setQuestion(e.target.value)
+            }
+          />
+
+          <br />
+          <br />
+
+          <button onClick={submitQuestion}>
+            Submit Question
+          </button>
+        </div>
+
+        <h2 style={{ marginTop: "30px" }}>
+          Submitted Questions
+        </h2>
+
+        <ul>
+          {questions.map((q, index) => (
+            <li key={index}>{q}</li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }

@@ -7,40 +7,40 @@ function AdminDashboard() {
         style={{
           display: "flex",
           gap: "20px",
-          flexWrap: "wrap"
+          marginTop: "20px"
         }}
       >
         <div
           style={{
             border: "1px solid #ddd",
             padding: "20px",
-            width: "250px"
+            width: "220px"
           }}
         >
-          <h3>Total FAQs</h3>
-          <p>5</p>
+          <h3>Total Students</h3>
+          <p>500</p>
         </div>
 
         <div
           style={{
             border: "1px solid #ddd",
             padding: "20px",
-            width: "250px"
+            width: "220px"
           }}
         >
           <h3>Total Queries</h3>
-          <p>12</p>
+          <p>120</p>
         </div>
 
         <div
           style={{
             border: "1px solid #ddd",
             padding: "20px",
-            width: "250px"
+            width: "220px"
           }}
         >
           <h3>Pending Queries</h3>
-          <p>4</p>
+          <p>18</p>
         </div>
       </div>
 
