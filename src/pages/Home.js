@@ -1,23 +1,29 @@
+import Navbar from "../components/Navbar";
+
 function Home() {
   return (
     <div>
-      <h1>College Helpdesk Portal</h1>
+      <Navbar />
 
-      <p>
-        Get instant answers to student queries related to
-        academics, fees, examinations, attendance and placements.
-      </p>
+      <div style={{ padding: "30px" }}>
+        <h1>Welcome to College Helpdesk Portal</h1>
 
-      <div>
-        <h3>Available Services</h3>
+        <p>
+          A centralized platform for students to get answers to
+          academic and administrative queries.
+        </p>
 
-        <ul>
-          <li>Academic Queries</li>
-          <li>Fee Information</li>
-          <li>Attendance Information</li>
-          <li>Placement Assistance</li>
-          <li>Examination Details</li>
-        </ul>
+        <h2>Services Available</h2>
+
+        <div>
+          <ul>
+            <li>Academic Information</li>
+            <li>Fee Details</li>
+            <li>Attendance Queries</li>
+            <li>Placement Support</li>
+            <li>Examination Information</li>
+          </ul>
+        </div>
       </div>
     </div>
   );
