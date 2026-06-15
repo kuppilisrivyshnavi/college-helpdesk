@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 function Navbar() {
   return (
     <nav
@@ -6,16 +8,32 @@ function Navbar() {
         color: "white",
         padding: "15px",
         display: "flex",
-        justifyContent: "space-between",
+        justifyContent: "space-between"
       }}
     >
       <h2>College Helpdesk Portal</h2>
 
       <div>
-        <span style={{ marginRight: "20px" }}>Home</span>
-        <span style={{ marginRight: "20px" }}>FAQs</span>
-        <span style={{ marginRight: "20px" }}>Contact</span>
-        <span>Login</span>
+        <Link
+          to="/"
+          style={{
+            color: "white",
+            marginRight: "20px",
+            textDecoration: "none"
+          }}
+        >
+          Home
+        </Link>
+
+        <Link
+          to="/login"
+          style={{
+            color: "white",
+            textDecoration: "none"
+          }}
+        >
+          Login
+        </Link>
       </div>
     </nav>
   );
