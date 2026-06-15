@@ -1,15 +1,33 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+
 import Navbar from "../components/Navbar";
 import SearchBar from "../components/SearchBar";
 import FAQList from "../components/FAQList";
 import ServiceCards from "../components/ServiceCards";
-import faqData from "../data/faqData";
+
+import API from "../services/api";
 
 function Home() {
+  const [faqs, setFaqs] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
 
-  const filteredFaqs = faqData.filter((faq) =>
-    faq.question.toLowerCase().includes(searchTerm.toLowerCase())
+  useEffect(() => {
+    fetchFaqs();
+  }, []);
+
+  const fetchFaqs = async () => {
+    try {
+      const response = await API.get("/api/faqs");
+      setFaqs(response.data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const filteredFaqs = faqs.filter((faq) =>
+    faq.question
+      .toLowerCase()
+      .includes(searchTerm.toLowerCase())
   );
 
   return (
@@ -27,29 +45,17 @@ function Home() {
 
         <p>
           A smart platform to assist students with academic,
-          attendance, fee, placement and examination related queries.
+          attendance, placement and examination queries.
         </p>
-
-        <button
-          style={{
-            padding: "12px 20px",
-            border: "none",
-            cursor: "pointer"
-          }}
-        >
-          Get Started
-        </button>
       </div>
 
       <div style={{ padding: "30px" }}>
-        <h2 style={{ textAlign: "center" }}>
-          Available Services
-        </h2>
+        <h2>Available Services</h2>
 
         <ServiceCards />
 
         <h2 style={{ marginTop: "40px" }}>
-          Search Frequently Asked Questions
+          Search FAQs
         </h2>
 
         <SearchBar

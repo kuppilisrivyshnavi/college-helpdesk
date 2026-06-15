@@ -1,14 +1,14 @@
 function FAQList({ faqs }) {
   return (
     <div>
-      {faqs.map((faq, index) => (
+      {faqs.map((faq) => (
         <div
-          key={index}
+          key={faq.id}
           style={{
             border: "1px solid #ddd",
             padding: "15px",
-            margin: "10px",
-            borderRadius: "8px"
+            marginBottom: "10px",
+            borderRadius: "10px"
           }}
         >
           <h3>{faq.question}</h3>
