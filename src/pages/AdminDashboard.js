@@ -1,4 +1,26 @@
+import { useEffect, useState } from "react";
+import API from "../services/api";
+import QuestionList from "../components/QuestionList";
+
 function AdminDashboard() {
+  const [questions, setQuestions] = useState([]);
+
+  useEffect(() => {
+    fetchQuestions();
+  }, []);
+
+  const fetchQuestions = async () => {
+    try {
+      const response = await API.get(
+        "/api/questions"
+      );
+
+      setQuestions(response.data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
   return (
     <div style={{ padding: "30px" }}>
       <h1>Admin Dashboard</h1>
@@ -7,7 +29,7 @@ function AdminDashboard() {
         style={{
           display: "flex",
           gap: "20px",
-          marginTop: "20px"
+          marginBottom: "30px"
         }}
       >
         <div
@@ -17,44 +39,15 @@ function AdminDashboard() {
             width: "220px"
           }}
         >
-          <h3>Total Students</h3>
-          <p>500</p>
-        </div>
-
-        <div
-          style={{
-            border: "1px solid #ddd",
-            padding: "20px",
-            width: "220px"
-          }}
-        >
           <h3>Total Queries</h3>
-          <p>120</p>
-        </div>
 
-        <div
-          style={{
-            border: "1px solid #ddd",
-            padding: "20px",
-            width: "220px"
-          }}
-        >
-          <h3>Pending Queries</h3>
-          <p>18</p>
+          <p>{questions.length}</p>
         </div>
       </div>
 
-      <h2 style={{ marginTop: "40px" }}>
-        FAQ Management
-      </h2>
+      <h2>Student Queries</h2>
 
-      <button>Add FAQ</button>
-      <button style={{ marginLeft: "10px" }}>
-        Edit FAQ
-      </button>
-      <button style={{ marginLeft: "10px" }}>
-        Delete FAQ
-      </button>
+      <QuestionList questions={questions} />
     </div>
   );
 }

@@ -1,15 +1,31 @@
 import { useState } from "react";
 import Sidebar from "../components/Sidebar";
+import { submitQuestion } from "../services/questionService";
 
 function StudentDashboard() {
   const [question, setQuestion] = useState("");
-  const [questions, setQuestions] = useState([]);
+  const [message, setMessage] = useState("");
 
-  const submitQuestion = () => {
-    if (!question.trim()) return;
+  const handleSubmit = async () => {
+    if (!question.trim()) {
+      return;
+    }
 
-    setQuestions([...questions, question]);
-    setQuestion("");
+    try {
+      await submitQuestion(question);
+
+      setMessage(
+        "Question submitted successfully!"
+      );
+
+      setQuestion("");
+    } catch (error) {
+      console.log(error);
+
+      setMessage(
+        "Failed to submit question."
+      );
+    }
   };
 
   return (
@@ -44,25 +60,18 @@ function StudentDashboard() {
             onChange={(e) =>
               setQuestion(e.target.value)
             }
+            placeholder="Type your question..."
           />
 
           <br />
           <br />
 
-          <button onClick={submitQuestion}>
+          <button onClick={handleSubmit}>
             Submit Question
           </button>
+
+          <p>{message}</p>
         </div>
-
-        <h2 style={{ marginTop: "30px" }}>
-          Submitted Questions
-        </h2>
-
-        <ul>
-          {questions.map((q, index) => (
-            <li key={index}>{q}</li>
-          ))}
-        </ul>
       </div>
     </div>
   );
