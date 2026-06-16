@@ -1,76 +1,77 @@
-import { useState } from "react";
-import Sidebar from "../components/Sidebar";
-import { submitQuestion } from "../services/questionService";
+import { useState, useEffect } from "react";
+import API from "../services/api";
+import FAQList from "../components/FAQList";
+import Navbar from "../components/Navbar";
 
 function StudentDashboard() {
   const [question, setQuestion] = useState("");
   const [message, setMessage] = useState("");
 
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  useEffect(() => {
+    if (!user || user.role !== "student") {
+      window.location.href = "/";
+    }
+  }, []);
+
   const handleSubmit = async () => {
     if (!question.trim()) {
+      setMessage("Please enter a question");
       return;
     }
 
     try {
-      await submitQuestion(question);
+      await API.post("/api/questions", {
+        question,
+      });
 
-      setMessage(
-        "Question submitted successfully!"
-      );
-
+      setMessage("Question submitted successfully!");
       setQuestion("");
-    } catch (error) {
-      console.log(error);
-
-      setMessage(
-        "Failed to submit question."
-      );
+    } catch (err) {
+      console.log(err);
+      setMessage("Failed to submit question");
     }
   };
 
   return (
-    <div
-      style={{
-        display: "flex"
-      }}
-    >
-      <Sidebar />
+    <div>
+      {/* NAVBAR */}
+      <Navbar />
 
-      <div
-        style={{
-          flex: 1,
-          padding: "30px"
-        }}
-      >
-        <h1>Student Dashboard</h1>
+      <div className="container mt-4">
+        <h2 className="mb-4">Student Dashboard</h2>
 
-        <div
-          style={{
-            border: "1px solid #ddd",
-            padding: "20px",
-            borderRadius: "10px"
-          }}
-        >
-          <h2>Ask a Question</h2>
+        {/* ASK QUESTION CARD */}
+        <div className="card shadow-sm p-4 mb-4">
+          <h4 className="mb-3">Ask a Question</h4>
 
           <textarea
+            className="form-control"
             rows="4"
-            cols="60"
+            placeholder="Type your question here..."
             value={question}
-            onChange={(e) =>
-              setQuestion(e.target.value)
-            }
-            placeholder="Type your question..."
+            onChange={(e) => setQuestion(e.target.value)}
           />
 
-          <br />
-          <br />
-
-          <button onClick={handleSubmit}>
+          <button
+            className="btn btn-primary mt-3"
+            onClick={handleSubmit}
+          >
             Submit Question
           </button>
 
-          <p>{message}</p>
+          {message && (
+            <div className="mt-3 text-success">
+              {message}
+            </div>
+          )}
+        </div>
+
+        {/* FAQ SECTION */}
+        <div className="card shadow-sm p-4">
+          <h4 className="mb-3">Frequently Asked Questions</h4>
+          <FAQList />
         </div>
       </div>
     </div>

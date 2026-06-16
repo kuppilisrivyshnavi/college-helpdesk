@@ -1,41 +1,50 @@
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 function Navbar() {
+  const navigate = useNavigate();
+
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  const handleLogout = () => {
+    localStorage.removeItem("user");
+    navigate("/");
+  };
+
   return (
-    <nav
+    <div
       style={{
-        backgroundColor: "#1e3a8a",
-        color: "white",
-        padding: "15px",
         display: "flex",
-        justifyContent: "space-between"
+        justifyContent: "space-between",
+        padding: "15px 30px",
+        background: "#0d6efd",
+        color: "white",
+        alignItems: "center",
       }}
     >
-      <h2>College Helpdesk Portal</h2>
-
       <div>
-        <Link
-          to="/"
-          style={{
-            color: "white",
-            marginRight: "20px",
-            textDecoration: "none"
-          }}
-        >
-          Home
-        </Link>
-
-        <Link
-          to="/login"
-          style={{
-            color: "white",
-            textDecoration: "none"
-          }}
-        >
-          Login
-        </Link>
+        <h3 style={{ margin: 0 }}>College Helpdesk</h3>
       </div>
-    </nav>
+
+      <div style={{ display: "flex", gap: "15px", alignItems: "center" }}>
+        <span>
+          👤 {user?.username} ({user?.role})
+        </span>
+
+        <button
+          onClick={handleLogout}
+          style={{
+            padding: "6px 12px",
+            border: "none",
+            cursor: "pointer",
+            background: "white",
+            color: "#0d6efd",
+            borderRadius: "5px",
+          }}
+        >
+          Logout
+        </button>
+      </div>
+    </div>
   );
 }
 

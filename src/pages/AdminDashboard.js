@@ -1,53 +1,50 @@
 import { useEffect, useState } from "react";
 import API from "../services/api";
-import QuestionList from "../components/QuestionList";
+import AddFAQ from "../components/AddFAQ";
+import Navbar from "../components/Navbar";
 
 function AdminDashboard() {
-  const [questions, setQuestions] = useState([]);
+  const [faqs, setFaqs] = useState([]);
 
-  useEffect(() => {
-    fetchQuestions();
-  }, []);
+  const user = JSON.parse(localStorage.getItem("user"));
 
-  const fetchQuestions = async () => {
-    try {
-      const response = await API.get(
-        "/api/questions"
-      );
-
-      setQuestions(response.data);
-    } catch (error) {
-      console.log(error);
-    }
+  const fetchFaqs = async () => {
+    const res = await API.get("/api/faqs");
+    setFaqs(res.data);
   };
 
+  useEffect(() => {
+    if (!user || user.role !== "admin") {
+      window.location.href = "/";
+    }
+    fetchFaqs();
+  }, []);
+
   return (
-    <div style={{ padding: "30px" }}>
-      <h1>Admin Dashboard</h1>
+    <div>
+      <Navbar />
 
-      <div
-        style={{
-          display: "flex",
-          gap: "20px",
-          marginBottom: "30px"
-        }}
-      >
-        <div
-          style={{
-            border: "1px solid #ddd",
-            padding: "20px",
-            width: "220px"
-          }}
-        >
-          <h3>Total Queries</h3>
+      <div style={{ padding: "30px" }}>
+        <h1>Admin Dashboard</h1>
 
-          <p>{questions.length}</p>
-        </div>
+        <AddFAQ onFaqAdded={fetchFaqs} />
+
+        <h2>All FAQs</h2>
+
+        {faqs.map((f) => (
+          <div
+            key={f.id}
+            style={{
+              border: "1px solid #ddd",
+              padding: "10px",
+              marginBottom: "10px",
+            }}
+          >
+            <h4>{f.question}</h4>
+            <p>{f.answer}</p>
+          </div>
+        ))}
       </div>
-
-      <h2>Student Queries</h2>
-
-      <QuestionList questions={questions} />
     </div>
   );
 }

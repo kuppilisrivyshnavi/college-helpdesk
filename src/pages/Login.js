@@ -1,80 +1,59 @@
 import { useState } from "react";
+import API from "../services/api";
 import { useNavigate } from "react-router-dom";
 
 function Login() {
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+
   const navigate = useNavigate();
 
-  const [role, setRole] = useState("student");
+  const handleLogin = async () => {
+    try {
+      const res = await API.post("/api/login", {
+        username,
+        password,
+      });
 
-  const handleLogin = () => {
-    if (role === "student") {
-      navigate("/student");
-    } else {
-      navigate("/admin");
+      const user = res.data.user;
+
+      // store login info
+      localStorage.setItem("user", JSON.stringify(user));
+
+      // redirect based on role
+      if (user.role === "admin") {
+        navigate("/admin");
+      } else {
+        navigate("/student");
+      }
+    } catch (err) {
+      setError("Invalid username or password");
     }
   };
 
   return (
-    <div
-      style={{
-        width: "400px",
-        margin: "100px auto",
-        border: "1px solid #ddd",
-        padding: "30px",
-        borderRadius: "10px"
-      }}
-    >
-      <h1>Login</h1>
+    <div style={{ padding: "50px", textAlign: "center" }}>
+      <h2>Login</h2>
 
       <input
-        type="text"
         placeholder="Username"
-        style={{
-          width: "100%",
-          padding: "10px",
-          marginBottom: "10px"
-        }}
+        value={username}
+        onChange={(e) => setUsername(e.target.value)}
+        style={{ display: "block", margin: "10px auto" }}
       />
 
       <input
         type="password"
         placeholder="Password"
-        style={{
-          width: "100%",
-          padding: "10px",
-          marginBottom: "10px"
-        }}
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+        style={{ display: "block", margin: "10px auto" }}
       />
 
-      <select
-        value={role}
-        onChange={(e) =>
-          setRole(e.target.value)
-        }
-        style={{
-          width: "100%",
-          padding: "10px",
-          marginBottom: "20px"
-        }}
-      >
-        <option value="student">
-          Student
-        </option>
+      <button onClick={handleLogin}>Login</button>
 
-        <option value="admin">
-          Admin
-        </option>
-      </select>
-
-      <button
-        onClick={handleLogin}
-        style={{
-          width: "100%",
-          padding: "12px"
-        }}
-      >
-        Login
-      </button>
+      <p style={{ color: "red" }}>{error}</p>
     </div>
   );
 }
